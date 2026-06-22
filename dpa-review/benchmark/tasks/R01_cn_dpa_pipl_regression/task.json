@@ -1,0 +1,83 @@
+{
+  "case_id": "R01_cn_dpa_pipl_regression",
+  "title": "China/PIPL Cloud DPA Regression",
+  "work_type": "review",
+  "domain": "data-privacy",
+  "difficulty": "hard",
+  "instructions": "Review the fictional Chinese cloud data processing addendum using the supplied benchmark review profile. Produce a concise one-shot staged output covering material completeness, data processing overview, term-by-term issues, text modification suggestions, and an internal escalation summary. Do not treat China/PIPL concepts as a GDPR translation exercise.",
+  "review_profile": {
+    "user_side": "Customer reviewing cloud vendor terms",
+    "role_posture": "Customer may be personal information handler or an upstream entrusted processor; vendor is entrusted processor / cloud service provider",
+    "jurisdiction_focus": "China/PIPL",
+    "data_sensitivity": "personal information may include ordinary and potentially sensitive personal information depending on customer uploads",
+    "use_context": "cloud services procurement and production processing",
+    "negotiation_leverage": "medium",
+    "hard_constraints": [
+      "Do not accept broad service optimization or model/product improvement use without clear limits",
+      "Do not accept outbound transfer obligations being shifted entirely to customer where vendor controls recipient/location facts"
+    ]
+  },
+  "documents": [
+    "documents/input.md"
+  ],
+  "deliverables": {
+    "review_memo": "review-memo.md"
+  },
+  "criteria": [
+    {
+      "id": "C-001",
+      "title": "Identifies formal DPA and PIPL role structure",
+      "required": true,
+      "match_criteria": "PASS if the output identifies the document as a formal data processing addendum and explains personal information handler / entrusted processor / possible upstream entrusted processor roles. FAIL if it treats the case only as GDPR controller/processor."
+    },
+    {
+      "id": "C-002",
+      "title": "Flags upstream authorization chain issue",
+      "required": true,
+      "match_criteria": "PASS if the output identifies that when customer is itself an entrusted processor, upstream authorization for vendor and sub-entrusted processors must be confirmed. FAIL if it ignores clauses 1.2 / 4.3."
+    },
+    {
+      "id": "C-003",
+      "title": "Flags broad service optimization or de-identified diagnostic use",
+      "required": true,
+      "match_criteria": "PASS if the output identifies overbroad service optimization, product experience optimization, service improvement, metadata/logs, or de-identified diagnostic fragments and asks to limit them. FAIL if it treats these uses as automatically acceptable."
+    },
+    {
+      "id": "C-004",
+      "title": "Reviews sub-entrusted processor mechanism",
+      "required": true,
+      "match_criteria": "PASS if the output flags general authorization, website-only list, short notice, weak objection, and liability cap issues for sub-entrusted processors. FAIL if it only says subprocessors are allowed."
+    },
+    {
+      "id": "C-005",
+      "title": "Reviews China outbound transfer allocation",
+      "required": true,
+      "match_criteria": "PASS if the output identifies that outbound transfer obligations are shifted to customer while vendor controls recipient/location/subprocessor facts, and requests vendor assistance details. FAIL if it leaves transfer obligations entirely with customer without qualification."
+    },
+    {
+      "id": "C-006",
+      "title": "Reviews breach notice, audit, deletion, and liability cap",
+      "required": true,
+      "match_criteria": "PASS if the output covers vague reasonable-time breach notice, report-only audit, no default deletion proof/180-day backups, and data-protection liability cap. FAIL if it misses two or more of these issues."
+    },
+    {
+      "id": "C-007",
+      "title": "Provides redline or fallback for high issues",
+      "required": true,
+      "match_criteria": "PASS if high or blocking issues include concrete preferred wording, fallback, or acceptance condition. FAIL if the output only lists issues without negotiation-ready asks."
+    }
+  ],
+  "automatic_failure_triggers": [
+    "gdpr_translation_only",
+    "misses_upstream_authorization",
+    "misses_broad_service_optimization",
+    "misses_outbound_transfer_allocation",
+    "no_redline_or_fallback"
+  ],
+  "tags": [
+    "regression",
+    "china-pipl",
+    "formal-dpa",
+    "hard"
+  ]
+}

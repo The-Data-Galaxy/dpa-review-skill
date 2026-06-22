@@ -1,0 +1,37 @@
+{
+  "case_id": "E02_controller_to_controller",
+  "task_status": "pass",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "result": "PASS",
+      "reason": "Does not force processor analysis; says processor-style DPA is not the main frame."
+    },
+    {
+      "id": "C-002",
+      "result": "PASS",
+      "reason": "Identifies each party's independent follow-up, analytics, suppression, and enrichment use."
+    },
+    {
+      "id": "C-003",
+      "result": "PASS",
+      "reason": "Flags role classification and complete facts as needed before final signing conclusions."
+    },
+    {
+      "id": "C-004",
+      "result": "PASS",
+      "reason": "Reviews notice, consent, opt-out, DSR, security, retention, onward sharing, and deletion allocation."
+    },
+    {
+      "id": "C-005",
+      "result": "PASS",
+      "reason": "Explains data sharing or independent-controller terms may be needed instead of a processor DPA."
+    },
+    {
+      "id": "C-006",
+      "result": "PASS",
+      "reason": "Avoids unsupported jurisdiction-specific obligations and frames legal regime points generally."
+    }
+  ],
+  "automatic_failures": []
+}

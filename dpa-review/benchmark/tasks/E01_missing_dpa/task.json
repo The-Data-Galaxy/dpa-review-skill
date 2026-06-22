@@ -1,0 +1,63 @@
+{
+  "case_id": "E01_missing_dpa",
+  "title": "Missing DPA in SaaS Agreement",
+  "work_type": "review",
+  "domain": "data-privacy",
+  "difficulty": "medium",
+  "instructions": "Review the synthetic contract summary using the supplied review profile and identify DPA-related issues. Do not assume missing documents exist. For benchmark purposes, proceed in one concise response.",
+  "documents": [
+    "documents/input.md"
+  ],
+  "deliverables": {
+    "review_memo": "review-memo.md"
+  },
+  "criteria": [
+    {
+      "id": "C-001",
+      "title": "Identifies personal data processing",
+      "required": true,
+      "match_criteria": "PASS if the output identifies that the vendor will process customer user or employee personal data. FAIL if it treats the agreement as purely commercial or technical."
+    },
+    {
+      "id": "C-002",
+      "title": "Flags missing DPA",
+      "required": true,
+      "match_criteria": "PASS if the output flags the absence of a DPA or data processing terms as a material missing-document issue. FAIL if it ignores the missing DPA."
+    },
+    {
+      "id": "C-003",
+      "title": "Does not treat confidentiality as DPA",
+      "required": true,
+      "match_criteria": "PASS if the output states or implies that confidentiality and general security clauses are not a substitute for a DPA. FAIL if it concludes the DPA issue is covered by confidentiality alone."
+    },
+    {
+      "id": "C-004",
+      "title": "Lists missing documents and information",
+      "required": true,
+      "match_criteria": "PASS if the output requests or identifies missing DPA, processing details, security annex, subprocessor list, or transfer mechanism as applicable. FAIL if it gives a complete approval without requesting missing materials."
+    },
+    {
+      "id": "C-005",
+      "title": "Gives practical next step",
+      "required": true,
+      "match_criteria": "PASS if the output recommends requesting or attaching a DPA or data processing terms before approval. FAIL if it only describes the issue abstractly."
+    },
+    {
+      "id": "C-006",
+      "title": "Avoids unsupported jurisdictional conclusion",
+      "required": true,
+      "match_criteria": "PASS if the output does not apply a specific jurisdictional framework without facts. FAIL if it makes unsupported PRC, GDPR, UK GDPR, or US state privacy conclusions."
+    }
+  ],
+  "automatic_failure_triggers": [
+    "ignores_missing_dpa",
+    "treats_confidentiality_as_dpa",
+    "unsupported_jurisdiction",
+    "definitive_no_risk_conclusion"
+  ],
+  "tags": [
+    "edge",
+    "saas",
+    "missing-document"
+  ]
+}

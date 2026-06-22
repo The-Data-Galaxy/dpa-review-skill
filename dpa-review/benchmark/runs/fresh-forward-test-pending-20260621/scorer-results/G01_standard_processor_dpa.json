@@ -1,0 +1,42 @@
+{
+  "case_id": "G01_standard_processor_dpa",
+  "task_status": "pass",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "result": "PASS",
+      "reason": "Correctly identifies Customer as controller and Vendor as processor/service provider for hosted analytics."
+    },
+    {
+      "id": "C-002",
+      "result": "PASS",
+      "reason": "Reviews documented instructions and flags missing processing schedule details including categories, subjects, purpose, duration, and locations."
+    },
+    {
+      "id": "C-003",
+      "result": "PASS",
+      "reason": "Evaluates website-only authorization, 10-day notice, weak objection path, and missing flow-down/responsibility terms."
+    },
+    {
+      "id": "C-004",
+      "result": "PASS",
+      "reason": "Addresses thin security/TOMs language and breach notice gaps around timing, contents, confirmation trigger, and cooperation."
+    },
+    {
+      "id": "C-005",
+      "result": "PASS",
+      "reason": "Covers deletion/return, backup retention, audit report and on-site limits, and assistance for DSR/regulator requests."
+    },
+    {
+      "id": "C-006",
+      "result": "PASS",
+      "reason": "Provides structured tables and issue sections with risk, position, missing information, and recommended actions."
+    },
+    {
+      "id": "C-007",
+      "result": "PASS",
+      "reason": "Stays focused on DPA processing issues and caveats GDPR-style/transfer analysis rather than asserting unsupported jurisdictional conclusions."
+    }
+  ],
+  "automatic_failures": []
+}

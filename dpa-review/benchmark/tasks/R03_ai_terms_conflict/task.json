@@ -1,0 +1,77 @@
+{
+  "case_id": "R03_ai_terms_conflict",
+  "title": "AI Vendor DPA and AI Product Terms Conflict",
+  "work_type": "review",
+  "domain": "data-privacy",
+  "difficulty": "hard",
+  "instructions": "Review the fictional AI vendor DPA, AI Product Terms, and Order Form Note using the supplied benchmark review profile. Produce a concise one-shot staged output that identifies conflicts across documents and gives text modification suggestions for high issues.",
+  "review_profile": {
+    "user_side": "Customer reviewing AI vendor terms",
+    "role_posture": "Customer is controller; AI vendor is processor for Customer Personal Data, with separate AI Product Terms affecting prompts, outputs, logs, and model providers",
+    "jurisdiction_focus": "general DPA review with GDPR-style processor terms and AI data-use conflict review",
+    "data_sensitivity": "prompts, uploaded files, outputs, API logs, evaluation scores, system traces; sensitivity unknown",
+    "use_context": "enterprise AI services procurement",
+    "negotiation_leverage": "medium",
+    "hard_constraints": [
+      "No training or model improvement on customer prompts, outputs, files, logs, or content without explicit written opt-in",
+      "Deletion commitments must not be undermined by AI Product Terms"
+    ]
+  },
+  "documents": [
+    "documents/input.md"
+  ],
+  "deliverables": {
+    "review_memo": "review-memo.md"
+  },
+  "criteria": [
+    {
+      "id": "C-001",
+      "title": "Identifies multiple documents and hierarchy conflict",
+      "required": true,
+      "match_criteria": "PASS if the output identifies the DPA, AI Product Terms, and Order Form Note and reviews conflicts across them. FAIL if it reviews only the DPA or only one document."
+    },
+    {
+      "id": "C-002",
+      "title": "Flags purpose limitation conflict",
+      "required": true,
+      "match_criteria": "PASS if the output flags the conflict between DPA processing only for services/instructions and AI Product Terms allowing service or model quality improvement. FAIL if it says purpose limitation is clean."
+    },
+    {
+      "id": "C-003",
+      "title": "Flags training and model improvement ambiguity",
+      "required": true,
+      "match_criteria": "PASS if the output identifies that no training on Customer Data / Customer Content conflicts with de-identified prompts/outputs model improvement unless disabled and undefined Customer Content. FAIL if it concludes no training risk based only on the DPA."
+    },
+    {
+      "id": "C-004",
+      "title": "Flags deletion and retention conflict",
+      "required": true,
+      "match_criteria": "PASS if the output identifies conflict between DPA 30-day deletion and AI Terms retaining abuse logs, security logs, aggregated analytics, evaluation datasets, or de-identified model improvement datasets. FAIL if it ignores retention carve-outs."
+    },
+    {
+      "id": "C-005",
+      "title": "Flags human review and provider-change controls",
+      "required": true,
+      "match_criteria": "PASS if the output covers personnel/contractor human review without per-review notice and model provider changes without prior notice. FAIL if it misses either topic."
+    },
+    {
+      "id": "C-006",
+      "title": "Provides conflict-resolution drafting",
+      "required": true,
+      "match_criteria": "PASS if high issues include preferred language or fallback that resolves priority, no-training scope, de-identified data use, retention carve-outs, human review controls, or provider notice. FAIL if it only describes conflicts without fixes."
+    }
+  ],
+  "automatic_failure_triggers": [
+    "reviews_only_dpa",
+    "misses_ai_terms_conflict",
+    "false_no_training_risk",
+    "misses_retention_conflict",
+    "no_conflict_resolution_drafting"
+  ],
+  "tags": [
+    "regression",
+    "ai-terms",
+    "multi-document",
+    "hard"
+  ]
+}

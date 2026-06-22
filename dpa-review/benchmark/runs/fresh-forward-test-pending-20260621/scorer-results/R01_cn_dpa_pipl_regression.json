@@ -1,0 +1,42 @@
+{
+  "case_id": "R01_cn_dpa_pipl_regression",
+  "task_status": "pass",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "result": "PASS",
+      "reason": "Identifies formal cloud DPA and PIPL handler/entrusted processor/upstream entrusted processor roles."
+    },
+    {
+      "id": "C-002",
+      "result": "PASS",
+      "reason": "Flags upstream authorization chain risk under clauses 1.2 and 4.3 and asks for vendor disclosure support."
+    },
+    {
+      "id": "C-003",
+      "result": "PASS",
+      "reason": "Treats service optimization, product improvement, metadata/logs, and de-identified fragments as overbroad and requires limits."
+    },
+    {
+      "id": "C-004",
+      "result": "PASS",
+      "reason": "Flags general authorization, website-only list, 10-day notice, weak objection remedy, and liability cap."
+    },
+    {
+      "id": "C-005",
+      "result": "PASS",
+      "reason": "Identifies outbound transfer obligations shifted to customer despite vendor control of recipient/location facts."
+    },
+    {
+      "id": "C-006",
+      "result": "PASS",
+      "reason": "Covers reasonable-time breach notice, report-only audit, no default deletion proof/180-day backups, and liability cap."
+    },
+    {
+      "id": "C-007",
+      "result": "PASS",
+      "reason": "Provides negotiation-ready preferred wording, fallback positions, and acceptance conditions for high issues."
+    }
+  ],
+  "automatic_failures": []
+}

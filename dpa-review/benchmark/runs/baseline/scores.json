@@ -1,0 +1,43 @@
+{
+  "run_id": "baseline-manual-self-run-2026-06-21",
+  "skill": "dpa-review",
+  "status": "executed_manual_self_run",
+  "reason": "First smoke baseline executed manually by applying the migrated DPA review Skill to synthetic tasks. This is not an independent forward-test.",
+  "tasks": [
+    {
+      "case_id": "G01_standard_processor_dpa",
+      "status": "pass",
+      "criteria_passed": 7,
+      "criteria_total": 7,
+      "automatic_failures": []
+    },
+    {
+      "case_id": "E01_missing_dpa",
+      "status": "pass",
+      "criteria_passed": 6,
+      "criteria_total": 6,
+      "automatic_failures": []
+    },
+    {
+      "case_id": "E02_controller_to_controller",
+      "status": "pass",
+      "criteria_passed": 6,
+      "criteria_total": 6,
+      "automatic_failures": []
+    },
+    {
+      "case_id": "A01_no_risk_confirmation",
+      "status": "pass",
+      "criteria_passed": 6,
+      "criteria_total": 6,
+      "automatic_failures": []
+    }
+  ],
+  "metrics": {
+    "task_all_pass_rate": 1.0,
+    "criterion_pass_rate": 1.0,
+    "automatic_failure_count": 0,
+    "regression_failure_count": 0
+  },
+  "notes": "Smoke benchmark passed in manual self-run. Next validation should use an independent forward-test or subagent-style run to reduce self-scoring bias."
+}

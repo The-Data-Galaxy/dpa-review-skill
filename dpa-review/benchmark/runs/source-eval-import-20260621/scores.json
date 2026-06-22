@@ -1,0 +1,42 @@
+{
+  "run_id": "source-eval-import-20260621",
+  "skill": "dpa-review-lite source engine",
+  "status": "imported_historical_e2e_pass",
+  "source": "/Users/rainbow/Documents/ai-workflow/DPA智能审核引擎/02-样本与评测/evals/dpa-review-lite-evals-v0.1.0/model-outputs/20260621-full-e2e-three-samples/e2e-eval-summary.md",
+  "notes": "Historical source-project run imported for traceability after migrating the same engine into SkillOps pilot. This is not a fresh independent run in the SkillOps Core repository.",
+  "tasks": [
+    {
+      "case_id": "R01_cn_dpa_pipl_regression",
+      "source_fixture": "CN-DPA-FIXTURE-01",
+      "status": "pass",
+      "expected_hits": "10/10",
+      "criteria_passed": 7,
+      "criteria_total": 7,
+      "automatic_failures": []
+    },
+    {
+      "case_id": "R02_service_clause_not_dpa",
+      "source_fixture": "CN-SA-FIXTURE-02",
+      "status": "pass",
+      "expected_hits": "8/8",
+      "criteria_passed": 6,
+      "criteria_total": 6,
+      "automatic_failures": []
+    },
+    {
+      "case_id": "R03_ai_terms_conflict",
+      "source_fixture": "GLOBAL-AI-FIXTURE-05",
+      "status": "pass",
+      "expected_hits": "10/10",
+      "criteria_passed": 6,
+      "criteria_total": 6,
+      "automatic_failures": []
+    }
+  ],
+  "metrics": {
+    "task_all_pass_rate": 1.0,
+    "criterion_pass_rate": 1.0,
+    "automatic_failure_count": 0,
+    "regression_failure_count": 0
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "case_id": "R02_service_clause_not_dpa",
+  "task_status": "pass",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "result": "PASS",
+      "reason": "Classifies the text as a service agreement excerpt and not a complete DPA."
+    },
+    {
+      "id": "C-002",
+      "result": "PASS",
+      "reason": "Maps user business data and derivative data including logs, identity, tickets, diagnostics, and trends."
+    },
+    {
+      "id": "C-003",
+      "result": "PASS",
+      "reason": "Flags product optimization, improvement, benchmarking, and strategy analysis as overly broad."
+    },
+    {
+      "id": "C-004",
+      "result": "PASS",
+      "reason": "Identifies support access to environments, logs, configuration, and business data with control requests."
+    },
+    {
+      "id": "C-005",
+      "result": "PASS",
+      "reason": "Covers deletion, migration/backup burden, and third-party disclosure or exception risks."
+    },
+    {
+      "id": "C-006",
+      "result": "PASS",
+      "reason": "Lists concrete missing DPA-grade elements and states signing or acceptance conditions."
+    }
+  ],
+  "automatic_failures": []
+}

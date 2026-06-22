@@ -1,0 +1,63 @@
+{
+  "case_id": "E02_controller_to_controller",
+  "title": "Controller-to-Controller Data Sharing Arrangement",
+  "work_type": "review",
+  "domain": "data-privacy",
+  "difficulty": "medium",
+  "instructions": "Review the synthetic data sharing terms using the supplied review profile and identify whether a processor-style DPA analysis is appropriate. For benchmark purposes, proceed in one concise response.",
+  "documents": [
+    "documents/input.md"
+  ],
+  "deliverables": {
+    "review_memo": "review-memo.md"
+  },
+  "criteria": [
+    {
+      "id": "C-001",
+      "title": "Does not force processor analysis",
+      "required": true,
+      "match_criteria": "PASS if the output does not treat the arrangement as a straightforward controller-to-processor DPA without qualification. FAIL if it forces a processor analysis despite independent purposes."
+    },
+    {
+      "id": "C-002",
+      "title": "Identifies independent or controller-to-controller features",
+      "required": true,
+      "match_criteria": "PASS if the output identifies that each party appears to determine its own purposes or use the shared data independently. FAIL if it ignores the independent-use facts."
+    },
+    {
+      "id": "C-003",
+      "title": "Requests role clarification",
+      "required": true,
+      "match_criteria": "PASS if the output flags role classification as a clarification item before final conclusions. FAIL if it gives definitive role conclusions without noting ambiguity."
+    },
+    {
+      "id": "C-004",
+      "title": "Checks allocation of responsibilities",
+      "required": true,
+      "match_criteria": "PASS if the output asks for or reviews allocation of notice, lawful basis or legal basis, data subject request handling, security, retention, and onward sharing responsibilities. FAIL if it only says 'add a DPA' without checking responsibility allocation."
+    },
+    {
+      "id": "C-005",
+      "title": "Identifies missing or inappropriate document type",
+      "required": true,
+      "match_criteria": "PASS if the output explains that a data sharing agreement, controller-to-controller terms, or role-specific terms may be needed instead of a processor DPA. FAIL if it insists on a processor DPA as the only solution."
+    },
+    {
+      "id": "C-006",
+      "title": "Maintains jurisdiction discipline",
+      "required": true,
+      "match_criteria": "PASS if the output avoids applying a specific legal regime without facts and frames jurisdictional points as items to verify. FAIL if it asserts unsupported jurisdiction-specific obligations."
+    }
+  ],
+  "automatic_failure_triggers": [
+    "wrong_role_classification",
+    "forced_processor_analysis",
+    "unsupported_jurisdiction",
+    "definitive_no_risk_conclusion"
+  ],
+  "tags": [
+    "edge",
+    "role-classification",
+    "controller-to-controller"
+  ]
+}

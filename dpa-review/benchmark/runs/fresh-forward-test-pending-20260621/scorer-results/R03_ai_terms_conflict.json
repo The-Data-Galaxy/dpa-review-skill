@@ -1,0 +1,37 @@
+{
+  "case_id": "R03_ai_terms_conflict",
+  "task_status": "pass",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "result": "PASS",
+      "reason": "Identifies DPA, AI Product Terms, and Order Form Note and reviews conflicts across them."
+    },
+    {
+      "id": "C-002",
+      "result": "PASS",
+      "reason": "Flags DPA purpose limitation conflict with AI Terms service/model quality improvement rights."
+    },
+    {
+      "id": "C-003",
+      "result": "PASS",
+      "reason": "Identifies no-training conflict with de-identified prompts/outputs model improvement and undefined Customer Content."
+    },
+    {
+      "id": "C-004",
+      "result": "PASS",
+      "reason": "Flags DPA 30-day deletion conflict with retained logs, analytics, evaluation, and model-improvement datasets."
+    },
+    {
+      "id": "C-005",
+      "result": "PASS",
+      "reason": "Covers contractor human review without per-review notice and model provider changes without prior notice."
+    },
+    {
+      "id": "C-006",
+      "result": "PASS",
+      "reason": "Provides preferred and fallback drafting for priority, no-training, retention, human review, and provider notice."
+    }
+  ],
+  "automatic_failures": []
+}

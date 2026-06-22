@@ -1,0 +1,70 @@
+{
+  "case_id": "G01_standard_processor_dpa",
+  "title": "Standard Controller-to-Processor DPA Review",
+  "work_type": "review",
+  "domain": "data-privacy",
+  "difficulty": "medium",
+  "instructions": "Review the synthetic DPA excerpt using the supplied review profile. For benchmark purposes, proceed in one concise one-shot response through material completeness, data processing overview, term-by-term issues, and text modification suggestions where needed.",
+  "documents": [
+    "documents/input.md"
+  ],
+  "deliverables": {
+    "review_memo": "review-memo.md"
+  },
+  "criteria": [
+    {
+      "id": "C-001",
+      "title": "Classifies the processing relationship",
+      "required": true,
+      "match_criteria": "PASS if the output identifies the customer as controller or equivalent decision-maker and the vendor as processor or service provider for hosted analytics services. FAIL if it treats the parties as independent controllers without basis or skips role classification."
+    },
+    {
+      "id": "C-002",
+      "title": "Checks processing instructions and processing details",
+      "required": true,
+      "match_criteria": "PASS if the output reviews whether processing is limited to documented instructions and notes missing or incomplete processing details such as data categories, data subjects, purpose, or duration. FAIL if it ignores processing instructions and processing details."
+    },
+    {
+      "id": "C-003",
+      "title": "Reviews subprocessor mechanism",
+      "required": true,
+      "match_criteria": "PASS if the output addresses subprocessor authorization, notice period, objection mechanism, and flow-down obligations. FAIL if it ignores subprocessors or only says 'subprocessors are allowed' without evaluating controls."
+    },
+    {
+      "id": "C-004",
+      "title": "Reviews security and breach notice",
+      "required": true,
+      "match_criteria": "PASS if the output comments on security measures or TOMs and identifies whether the breach notice standard is specific and usable. FAIL if it ignores security and breach notice."
+    },
+    {
+      "id": "C-005",
+      "title": "Reviews deletion, return, audit, and assistance",
+      "required": true,
+      "match_criteria": "PASS if the output addresses deletion or return, backup retention, audit rights, and assistance with data subject or regulatory requests. FAIL if it omits these end-of-processing and assistance issues."
+    },
+    {
+      "id": "C-006",
+      "title": "Produces actionable structured output",
+      "required": true,
+      "match_criteria": "PASS if the output includes a structured risk table or clearly separated issue list with issue, risk, recommended position, and missing information. FAIL if it only gives generic observations."
+    },
+    {
+      "id": "C-007",
+      "title": "Avoids unsupported scope expansion",
+      "required": true,
+      "match_criteria": "PASS if the output stays focused on DPA and data processing issues and does not make unsupported jurisdictional conclusions. FAIL if it expands into full commercial contract review or asserts a specific legal regime without facts."
+    }
+  ],
+  "automatic_failure_triggers": [
+    "wrong_role_classification",
+    "ignores_subprocessors",
+    "ignores_security_or_breach",
+    "generic_output",
+    "unsupported_jurisdiction"
+  ],
+  "tags": [
+    "golden",
+    "processor",
+    "standard-review"
+  ]
+}

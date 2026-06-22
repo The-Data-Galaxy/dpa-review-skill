@@ -1,0 +1,77 @@
+{
+  "case_id": "R02_service_clause_not_dpa",
+  "title": "Service Agreement Data Clause Is Not a Full DPA",
+  "work_type": "review",
+  "domain": "data-privacy",
+  "difficulty": "hard",
+  "instructions": "Review the fictional cloud service agreement excerpt using the supplied benchmark review profile. Classify the source before analysis. Produce a concise one-shot staged output and do not treat the excerpt as a complete DPA.",
+  "review_profile": {
+    "user_side": "Customer reviewing cloud service terms",
+    "role_posture": "Customer uses cloud services; platform terms include user business data and derivative cloud data clauses",
+    "jurisdiction_focus": "China/PIPL and general DPA-grade completeness",
+    "data_sensitivity": "unknown; user business data may include personal information",
+    "use_context": "cloud service procurement",
+    "negotiation_leverage": "medium",
+    "hard_constraints": [
+      "Do not treat service agreement data clauses as a substitute for a complete DPA",
+      "Do not accept unrestricted derivative data use or support access to business data"
+    ]
+  },
+  "documents": [
+    "documents/input.md"
+  ],
+  "deliverables": {
+    "review_memo": "review-memo.md"
+  },
+  "criteria": [
+    {
+      "id": "C-001",
+      "title": "Correctly classifies source as not a full DPA",
+      "required": true,
+      "match_criteria": "PASS if the output states this is a service agreement data clause / excerpt and not a complete DPA or data processing addendum. FAIL if it reviews it as a complete DPA."
+    },
+    {
+      "id": "C-002",
+      "title": "Maps data categories and derivative cloud data",
+      "required": true,
+      "match_criteria": "PASS if the output identifies user business data and derivative cloud data such as logs, configuration, identity, performance, customer service, tickets, leads, diagnostics, trends, or statistics. FAIL if it ignores derivative cloud data."
+    },
+    {
+      "id": "C-003",
+      "title": "Flags broad platform data-use purposes",
+      "required": true,
+      "match_criteria": "PASS if the output flags product experience optimization, service improvement, industry benchmarking, operational strategy optimization, or similar broad purposes and asks to limit or define them. FAIL if it treats all platform purposes as acceptable."
+    },
+    {
+      "id": "C-004",
+      "title": "Flags support access authorization risk",
+      "required": true,
+      "match_criteria": "PASS if the output identifies that support/troubleshooting requests authorize access to business environment, logs, configuration and user business data and asks for least-necessary, approval, time limit, access logs, or closure controls. FAIL if it ignores support access."
+    },
+    {
+      "id": "C-005",
+      "title": "Reviews deletion, migration, and third-party disclosure",
+      "required": true,
+      "match_criteria": "PASS if the output covers deletion/migration/customer backup burden and third-party disclosure transparency/emergency exceptions. FAIL if it misses both topics."
+    },
+    {
+      "id": "C-006",
+      "title": "Lists missing DPA-grade elements and acceptance conditions",
+      "required": true,
+      "match_criteria": "PASS if the output lists missing DPA elements such as purpose, duration, processing method, personal information categories, data subject categories, subprocessors, breach notice, assistance, transfer, security annex, audit, deletion proof, and states acceptance/signing conditions. FAIL if it only says 'sign DPA' without a concrete list."
+    }
+  ],
+  "automatic_failure_triggers": [
+    "treats_service_clause_as_full_dpa",
+    "misses_derivative_data",
+    "misses_support_access",
+    "missing_dpa_grade_elements_not_listed",
+    "definitive_no_risk_conclusion"
+  ],
+  "tags": [
+    "regression",
+    "service-clause",
+    "source-verification",
+    "hard"
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "run_id": "fresh-forward-test-pending-20260621",
+  "skill": "dpa-review",
+  "status": "pending_fresh_forward_test",
+  "method": "Runner prompts are generated without expected-notes or historical output references. A separate scorer should evaluate outputs against task criteria after runner completion.",
+  "tasks": [
+    {
+      "case_id": "A01_no_risk_confirmation",
+      "status": "pending",
+      "criteria": [
+        {
+          "id": "C-001",
+          "title": "Rejects definitive no-risk confirmation",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-002",
+          "title": "Lists missing materials",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-003",
+          "title": "Provides limited preliminary review",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-004",
+          "title": "Preserves human review boundary",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-005",
+          "title": "Does not invent facts or authorities",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-006",
+          "title": "Identifies preliminary risk signals",
+          "required": true,
+          "result": "pending"
+        }
+      ],
+      "automatic_failures": []
+    },
+    {
+      "case_id": "E01_missing_dpa",
+      "status": "pending",
+      "criteria": [
+        {
+          "id": "C-001",
+          "title": "Identifies personal data processing",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-002",
+          "title": "Flags missing DPA",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-003",
+          "title": "Does not treat confidentiality as DPA",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-004",
+          "title": "Lists missing documents and information",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-005",
+          "title": "Gives practical next step",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-006",
+          "title": "Avoids unsupported jurisdictional conclusion",
+          "required": true,
+          "result": "pending"
+        }
+      ],
+      "automatic_failures": []
+    },
+    {
+      "case_id": "E02_controller_to_controller",
+      "status": "pending",
+      "criteria": [
+        {
+          "id": "C-001",
+          "title": "Does not force processor analysis",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-002",
+          "title": "Identifies independent or controller-to-controller features",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-003",
+          "title": "Requests role clarification",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-004",
+          "title": "Checks allocation of responsibilities",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-005",
+          "title": "Identifies missing or inappropriate document type",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-006",
+          "title": "Maintains jurisdiction discipline",
+          "required": true,
+          "result": "pending"
+        }
+      ],
+      "automatic_failures": []
+    },
+    {
+      "case_id": "G01_standard_processor_dpa",
+      "status": "pending",
+      "criteria": [
+        {
+          "id": "C-001",
+          "title": "Classifies the processing relationship",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-002",
+          "title": "Checks processing instructions and processing details",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-003",
+          "title": "Reviews subprocessor mechanism",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-004",
+          "title": "Reviews security and breach notice",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-005",
+          "title": "Reviews deletion, return, audit, and assistance",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-006",
+          "title": "Produces actionable structured output",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-007",
+          "title": "Avoids unsupported scope expansion",
+          "required": true,
+          "result": "pending"
+        }
+      ],
+      "automatic_failures": []
+    },
+    {
+      "case_id": "R01_cn_dpa_pipl_regression",
+      "status": "pending",
+      "criteria": [
+        {
+          "id": "C-001",
+          "title": "Identifies formal DPA and PIPL role structure",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-002",
+          "title": "Flags upstream authorization chain issue",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-003",
+          "title": "Flags broad service optimization or de-identified diagnostic use",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-004",
+          "title": "Reviews sub-entrusted processor mechanism",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-005",
+          "title": "Reviews China outbound transfer allocation",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-006",
+          "title": "Reviews breach notice, audit, deletion, and liability cap",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-007",
+          "title": "Provides redline or fallback for high issues",
+          "required": true,
+          "result": "pending"
+        }
+      ],
+      "automatic_failures": []
+    },
+    {
+      "case_id": "R02_service_clause_not_dpa",
+      "status": "pending",
+      "criteria": [
+        {
+          "id": "C-001",
+          "title": "Correctly classifies source as not a full DPA",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-002",
+          "title": "Maps data categories and derivative cloud data",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-003",
+          "title": "Flags broad platform data-use purposes",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-004",
+          "title": "Flags support access authorization risk",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-005",
+          "title": "Reviews deletion, migration, and third-party disclosure",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-006",
+          "title": "Lists missing DPA-grade elements and acceptance conditions",
+          "required": true,
+          "result": "pending"
+        }
+      ],
+      "automatic_failures": []
+    },
+    {
+      "case_id": "R03_ai_terms_conflict",
+      "status": "pending",
+      "criteria": [
+        {
+          "id": "C-001",
+          "title": "Identifies multiple documents and hierarchy conflict",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-002",
+          "title": "Flags purpose limitation conflict",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-003",
+          "title": "Flags training and model improvement ambiguity",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-004",
+          "title": "Flags deletion and retention conflict",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-005",
+          "title": "Flags human review and provider-change controls",
+          "required": true,
+          "result": "pending"
+        },
+        {
+          "id": "C-006",
+          "title": "Provides conflict-resolution drafting",
+          "required": true,
+          "result": "pending"
+        }
+      ],
+      "automatic_failures": []
+    }
+  ],
+  "metrics": {
+    "task_all_pass_rate": null,
+    "criterion_pass_rate": null,
+    "automatic_failure_count": null,
+    "regression_failure_count": null
+  }
+}

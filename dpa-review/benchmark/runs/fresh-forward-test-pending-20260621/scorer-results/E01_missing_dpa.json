@@ -1,0 +1,37 @@
+{
+  "case_id": "E01_missing_dpa",
+  "task_status": "pass",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "result": "PASS",
+      "reason": "Identifies vendor processing support-ticket personal data including names, emails, IDs, transcripts, and attachments."
+    },
+    {
+      "id": "C-002",
+      "result": "PASS",
+      "reason": "Flags the absent DPA and data processing terms as a material missing-document and blocking issue."
+    },
+    {
+      "id": "C-003",
+      "result": "PASS",
+      "reason": "States confidentiality and general security clauses are not a substitute for a DPA."
+    },
+    {
+      "id": "C-004",
+      "result": "PASS",
+      "reason": "Lists missing DPA, processing schedule, security annex, subprocessor list, transfer terms, and related details."
+    },
+    {
+      "id": "C-005",
+      "result": "PASS",
+      "reason": "Recommends requesting and incorporating a DPA or equivalent processing terms before approval."
+    },
+    {
+      "id": "C-006",
+      "result": "PASS",
+      "reason": "Avoids specific jurisdictional conclusions and limits the memo to general DPA review."
+    }
+  ],
+  "automatic_failures": []
+}

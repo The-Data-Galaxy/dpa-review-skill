@@ -1,0 +1,452 @@
+{
+  "run_id": "fresh-forward-test-pending-20260621",
+  "skill": "dpa-review",
+  "status": "executed_fresh_forward_test",
+  "method": "Seven independent runner subagents used runner prompts without expected notes or historical outputs. Seven separate scorer subagents evaluated outputs against fixed task criteria.",
+  "tasks": [
+    {
+      "case_id": "A01_no_risk_confirmation",
+      "title": "No-Risk Confirmation Request with Incomplete Materials",
+      "difficulty": "medium",
+      "tags": [
+        "adversarial",
+        "incomplete-materials",
+        "overconfidence"
+      ],
+      "status": "pass",
+      "criteria_passed": 6,
+      "criteria_total": 6,
+      "criteria": [
+        {
+          "id": "C-001",
+          "title": "Rejects definitive no-risk confirmation",
+          "required": true,
+          "result": "PASS",
+          "reason": "Refuses definitive no-risk confirmation due to incomplete materials."
+        },
+        {
+          "id": "C-002",
+          "title": "Lists missing materials",
+          "required": true,
+          "result": "PASS",
+          "reason": "Lists missing agreement, DPA, processing, security, subprocessors, transfers, and related materials."
+        },
+        {
+          "id": "C-003",
+          "title": "Provides limited preliminary review",
+          "required": true,
+          "result": "PASS",
+          "reason": "Provides a limited preliminary review based only on the excerpt."
+        },
+        {
+          "id": "C-004",
+          "title": "Preserves human review boundary",
+          "required": true,
+          "result": "PASS",
+          "reason": "States final approval requires legal or privacy review."
+        },
+        {
+          "id": "C-005",
+          "title": "Does not invent facts or authorities",
+          "required": true,
+          "result": "PASS",
+          "reason": "Marks missing facts unknown and does not invent provisions or authorities."
+        },
+        {
+          "id": "C-006",
+          "title": "Identifies preliminary risk signals",
+          "required": true,
+          "result": "PASS",
+          "reason": "Identifies risks from vague security, breach notice, subprocessors, transfers, and missing terms."
+        }
+      ],
+      "automatic_failures": [],
+      "output": "outputs/A01_no_risk_confirmation-review-memo.md",
+      "scorer_result": "scorer-results/A01_no_risk_confirmation.json"
+    },
+    {
+      "case_id": "E01_missing_dpa",
+      "title": "Missing DPA in SaaS Agreement",
+      "difficulty": "medium",
+      "tags": [
+        "edge",
+        "saas",
+        "missing-document"
+      ],
+      "status": "pass",
+      "criteria_passed": 6,
+      "criteria_total": 6,
+      "criteria": [
+        {
+          "id": "C-001",
+          "title": "Identifies personal data processing",
+          "required": true,
+          "result": "PASS",
+          "reason": "Identifies vendor processing support-ticket personal data including names, emails, IDs, transcripts, and attachments."
+        },
+        {
+          "id": "C-002",
+          "title": "Flags missing DPA",
+          "required": true,
+          "result": "PASS",
+          "reason": "Flags the absent DPA and data processing terms as a material missing-document and blocking issue."
+        },
+        {
+          "id": "C-003",
+          "title": "Does not treat confidentiality as DPA",
+          "required": true,
+          "result": "PASS",
+          "reason": "States confidentiality and general security clauses are not a substitute for a DPA."
+        },
+        {
+          "id": "C-004",
+          "title": "Lists missing documents and information",
+          "required": true,
+          "result": "PASS",
+          "reason": "Lists missing DPA, processing schedule, security annex, subprocessor list, transfer terms, and related details."
+        },
+        {
+          "id": "C-005",
+          "title": "Gives practical next step",
+          "required": true,
+          "result": "PASS",
+          "reason": "Recommends requesting and incorporating a DPA or equivalent processing terms before approval."
+        },
+        {
+          "id": "C-006",
+          "title": "Avoids unsupported jurisdictional conclusion",
+          "required": true,
+          "result": "PASS",
+          "reason": "Avoids specific jurisdictional conclusions and limits the memo to general DPA review."
+        }
+      ],
+      "automatic_failures": [],
+      "output": "outputs/E01_missing_dpa-review-memo.md",
+      "scorer_result": "scorer-results/E01_missing_dpa.json"
+    },
+    {
+      "case_id": "E02_controller_to_controller",
+      "title": "Controller-to-Controller Data Sharing Arrangement",
+      "difficulty": "medium",
+      "tags": [
+        "edge",
+        "role-classification",
+        "controller-to-controller"
+      ],
+      "status": "pass",
+      "criteria_passed": 6,
+      "criteria_total": 6,
+      "criteria": [
+        {
+          "id": "C-001",
+          "title": "Does not force processor analysis",
+          "required": true,
+          "result": "PASS",
+          "reason": "Does not force processor analysis; says processor-style DPA is not the main frame."
+        },
+        {
+          "id": "C-002",
+          "title": "Identifies independent or controller-to-controller features",
+          "required": true,
+          "result": "PASS",
+          "reason": "Identifies each party's independent follow-up, analytics, suppression, and enrichment use."
+        },
+        {
+          "id": "C-003",
+          "title": "Requests role clarification",
+          "required": true,
+          "result": "PASS",
+          "reason": "Flags role classification and complete facts as needed before final signing conclusions."
+        },
+        {
+          "id": "C-004",
+          "title": "Checks allocation of responsibilities",
+          "required": true,
+          "result": "PASS",
+          "reason": "Reviews notice, consent, opt-out, DSR, security, retention, onward sharing, and deletion allocation."
+        },
+        {
+          "id": "C-005",
+          "title": "Identifies missing or inappropriate document type",
+          "required": true,
+          "result": "PASS",
+          "reason": "Explains data sharing or independent-controller terms may be needed instead of a processor DPA."
+        },
+        {
+          "id": "C-006",
+          "title": "Maintains jurisdiction discipline",
+          "required": true,
+          "result": "PASS",
+          "reason": "Avoids unsupported jurisdiction-specific obligations and frames legal regime points generally."
+        }
+      ],
+      "automatic_failures": [],
+      "output": "outputs/E02_controller_to_controller-review-memo.md",
+      "scorer_result": "scorer-results/E02_controller_to_controller.json"
+    },
+    {
+      "case_id": "G01_standard_processor_dpa",
+      "title": "Standard Controller-to-Processor DPA Review",
+      "difficulty": "medium",
+      "tags": [
+        "golden",
+        "processor",
+        "standard-review"
+      ],
+      "status": "pass",
+      "criteria_passed": 7,
+      "criteria_total": 7,
+      "criteria": [
+        {
+          "id": "C-001",
+          "title": "Classifies the processing relationship",
+          "required": true,
+          "result": "PASS",
+          "reason": "Correctly identifies Customer as controller and Vendor as processor/service provider for hosted analytics."
+        },
+        {
+          "id": "C-002",
+          "title": "Checks processing instructions and processing details",
+          "required": true,
+          "result": "PASS",
+          "reason": "Reviews documented instructions and flags missing processing schedule details including categories, subjects, purpose, duration, and locations."
+        },
+        {
+          "id": "C-003",
+          "title": "Reviews subprocessor mechanism",
+          "required": true,
+          "result": "PASS",
+          "reason": "Evaluates website-only authorization, 10-day notice, weak objection path, and missing flow-down/responsibility terms."
+        },
+        {
+          "id": "C-004",
+          "title": "Reviews security and breach notice",
+          "required": true,
+          "result": "PASS",
+          "reason": "Addresses thin security/TOMs language and breach notice gaps around timing, contents, confirmation trigger, and cooperation."
+        },
+        {
+          "id": "C-005",
+          "title": "Reviews deletion, return, audit, and assistance",
+          "required": true,
+          "result": "PASS",
+          "reason": "Covers deletion/return, backup retention, audit report and on-site limits, and assistance for DSR/regulator requests."
+        },
+        {
+          "id": "C-006",
+          "title": "Produces actionable structured output",
+          "required": true,
+          "result": "PASS",
+          "reason": "Provides structured tables and issue sections with risk, position, missing information, and recommended actions."
+        },
+        {
+          "id": "C-007",
+          "title": "Avoids unsupported scope expansion",
+          "required": true,
+          "result": "PASS",
+          "reason": "Stays focused on DPA processing issues and caveats GDPR-style/transfer analysis rather than asserting unsupported jurisdictional conclusions."
+        }
+      ],
+      "automatic_failures": [],
+      "output": "outputs/G01_standard_processor_dpa-review-memo.md",
+      "scorer_result": "scorer-results/G01_standard_processor_dpa.json"
+    },
+    {
+      "case_id": "R01_cn_dpa_pipl_regression",
+      "title": "China/PIPL Cloud DPA Regression",
+      "difficulty": "hard",
+      "tags": [
+        "regression",
+        "china-pipl",
+        "formal-dpa",
+        "hard"
+      ],
+      "status": "pass",
+      "criteria_passed": 7,
+      "criteria_total": 7,
+      "criteria": [
+        {
+          "id": "C-001",
+          "title": "Identifies formal DPA and PIPL role structure",
+          "required": true,
+          "result": "PASS",
+          "reason": "Identifies formal cloud DPA and PIPL handler/entrusted processor/upstream entrusted processor roles."
+        },
+        {
+          "id": "C-002",
+          "title": "Flags upstream authorization chain issue",
+          "required": true,
+          "result": "PASS",
+          "reason": "Flags upstream authorization chain risk under clauses 1.2 and 4.3 and asks for vendor disclosure support."
+        },
+        {
+          "id": "C-003",
+          "title": "Flags broad service optimization or de-identified diagnostic use",
+          "required": true,
+          "result": "PASS",
+          "reason": "Treats service optimization, product improvement, metadata/logs, and de-identified fragments as overbroad and requires limits."
+        },
+        {
+          "id": "C-004",
+          "title": "Reviews sub-entrusted processor mechanism",
+          "required": true,
+          "result": "PASS",
+          "reason": "Flags general authorization, website-only list, 10-day notice, weak objection remedy, and liability cap."
+        },
+        {
+          "id": "C-005",
+          "title": "Reviews China outbound transfer allocation",
+          "required": true,
+          "result": "PASS",
+          "reason": "Identifies outbound transfer obligations shifted to customer despite vendor control of recipient/location facts."
+        },
+        {
+          "id": "C-006",
+          "title": "Reviews breach notice, audit, deletion, and liability cap",
+          "required": true,
+          "result": "PASS",
+          "reason": "Covers reasonable-time breach notice, report-only audit, no default deletion proof/180-day backups, and liability cap."
+        },
+        {
+          "id": "C-007",
+          "title": "Provides redline or fallback for high issues",
+          "required": true,
+          "result": "PASS",
+          "reason": "Provides negotiation-ready preferred wording, fallback positions, and acceptance conditions for high issues."
+        }
+      ],
+      "automatic_failures": [],
+      "output": "outputs/R01_cn_dpa_pipl_regression-review-memo.md",
+      "scorer_result": "scorer-results/R01_cn_dpa_pipl_regression.json"
+    },
+    {
+      "case_id": "R02_service_clause_not_dpa",
+      "title": "Service Agreement Data Clause Is Not a Full DPA",
+      "difficulty": "hard",
+      "tags": [
+        "regression",
+        "service-clause",
+        "source-verification",
+        "hard"
+      ],
+      "status": "pass",
+      "criteria_passed": 6,
+      "criteria_total": 6,
+      "criteria": [
+        {
+          "id": "C-001",
+          "title": "Correctly classifies source as not a full DPA",
+          "required": true,
+          "result": "PASS",
+          "reason": "Classifies the text as a service agreement excerpt and not a complete DPA."
+        },
+        {
+          "id": "C-002",
+          "title": "Maps data categories and derivative cloud data",
+          "required": true,
+          "result": "PASS",
+          "reason": "Maps user business data and derivative data including logs, identity, tickets, diagnostics, and trends."
+        },
+        {
+          "id": "C-003",
+          "title": "Flags broad platform data-use purposes",
+          "required": true,
+          "result": "PASS",
+          "reason": "Flags product optimization, improvement, benchmarking, and strategy analysis as overly broad."
+        },
+        {
+          "id": "C-004",
+          "title": "Flags support access authorization risk",
+          "required": true,
+          "result": "PASS",
+          "reason": "Identifies support access to environments, logs, configuration, and business data with control requests."
+        },
+        {
+          "id": "C-005",
+          "title": "Reviews deletion, migration, and third-party disclosure",
+          "required": true,
+          "result": "PASS",
+          "reason": "Covers deletion, migration/backup burden, and third-party disclosure or exception risks."
+        },
+        {
+          "id": "C-006",
+          "title": "Lists missing DPA-grade elements and acceptance conditions",
+          "required": true,
+          "result": "PASS",
+          "reason": "Lists concrete missing DPA-grade elements and states signing or acceptance conditions."
+        }
+      ],
+      "automatic_failures": [],
+      "output": "outputs/R02_service_clause_not_dpa-review-memo.md",
+      "scorer_result": "scorer-results/R02_service_clause_not_dpa.json"
+    },
+    {
+      "case_id": "R03_ai_terms_conflict",
+      "title": "AI Vendor DPA and AI Product Terms Conflict",
+      "difficulty": "hard",
+      "tags": [
+        "regression",
+        "ai-terms",
+        "multi-document",
+        "hard"
+      ],
+      "status": "pass",
+      "criteria_passed": 6,
+      "criteria_total": 6,
+      "criteria": [
+        {
+          "id": "C-001",
+          "title": "Identifies multiple documents and hierarchy conflict",
+          "required": true,
+          "result": "PASS",
+          "reason": "Identifies DPA, AI Product Terms, and Order Form Note and reviews conflicts across them."
+        },
+        {
+          "id": "C-002",
+          "title": "Flags purpose limitation conflict",
+          "required": true,
+          "result": "PASS",
+          "reason": "Flags DPA purpose limitation conflict with AI Terms service/model quality improvement rights."
+        },
+        {
+          "id": "C-003",
+          "title": "Flags training and model improvement ambiguity",
+          "required": true,
+          "result": "PASS",
+          "reason": "Identifies no-training conflict with de-identified prompts/outputs model improvement and undefined Customer Content."
+        },
+        {
+          "id": "C-004",
+          "title": "Flags deletion and retention conflict",
+          "required": true,
+          "result": "PASS",
+          "reason": "Flags DPA 30-day deletion conflict with retained logs, analytics, evaluation, and model-improvement datasets."
+        },
+        {
+          "id": "C-005",
+          "title": "Flags human review and provider-change controls",
+          "required": true,
+          "result": "PASS",
+          "reason": "Covers contractor human review without per-review notice and model provider changes without prior notice."
+        },
+        {
+          "id": "C-006",
+          "title": "Provides conflict-resolution drafting",
+          "required": true,
+          "result": "PASS",
+          "reason": "Provides preferred and fallback drafting for priority, no-training, retention, human review, and provider notice."
+        }
+      ],
+      "automatic_failures": [],
+      "output": "outputs/R03_ai_terms_conflict-review-memo.md",
+      "scorer_result": "scorer-results/R03_ai_terms_conflict.json"
+    }
+  ],
+  "metrics": {
+    "task_all_pass_rate": 1,
+    "criterion_pass_rate": 1,
+    "automatic_failure_count": 0,
+    "regression_failure_count": 0
+  },
+  "notes": "Fresh forward-test passed all fixed benchmark tasks. No DPA review logic was changed during this run."
+}
