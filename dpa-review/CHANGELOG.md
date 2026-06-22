@@ -1,5 +1,30 @@
 # DPA Review Skill Changelog
 
+## v0.2.13 - Open Source Release Metadata
+
+### Purpose
+
+Fix the public GitHub release package by adding an explicit open-source license and moving the main promotional/project-positioning content into `README.md`.
+
+### Changed
+
+- Added Apache-2.0 license at the repository root and inside the installable `dpa-review/` package.
+- Expanded `README.md` into the primary Chinese project landing page with positioning, acknowledgements, differentiation, benchmark status, install instructions, and legal disclaimer.
+- Shortened `RELEASE_NOTES.md` into version-change notes.
+- Updated release manifest and checksum for `dpa-review-v0.2.13.tar.gz`.
+- No DPA review logic changed.
+- No output format changed.
+- No benchmark criteria changed.
+
+### Test / Benchmark Result
+
+- Metadata-only release update.
+- Benchmark result remains inherited from `v0.2.12`: 7/7 tasks passed.
+
+### Decision
+
+Accept as open-source release packaging correction after user confirmation.
+
 ## v0.2.12 - Stage Structure and Revision Presentation
 
 ### Purpose

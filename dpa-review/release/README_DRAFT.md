@@ -1,75 +1,127 @@
-# DPA Review Skill
+# dpa-review
 
-`dpa-review` is a structured first-pass review Skill for user-provided data processing agreements, data processing addenda, and SaaS/service-agreement data protection clauses.
+`dpa-review` 是一个可安装、可回归、分阶段输出的数据处理协议审核 Skill，帮助法务、隐私合规、采购和业务团队把一份 DPA / 数据处理附则 / 服务协议数据保护条款，从“能不能审”推进到“哪些条款有问题、怎么改、哪些点要谈、是否需要内部升级”。
 
-It is designed for legal, privacy, compliance, and contract review users who need a conservative review flow for DPA-specific issues.
+它不是最终法律意见，也不替代律师判断。它的定位是：把 DPA 审查中高度重复、结构稳定、容易漏项的第一轮工作产品化。
 
-## Release Status
+当前发布版本：`v0.2.13`
 
-Public release baseline: `v0.2.12`
+开源协议：Apache-2.0
 
-This release is approved as the first GitHub package baseline. Future improvements should start a new isolated review cycle rather than modifying this baseline in place.
+## 借鉴与致谢
 
-## Design Lineage
+这个 Skill 的设计不是从零开始闭门造车，而是在测试和吸收已有优秀法律 Skill 经验后做的开源化重构。
 
-This Skill builds on lessons from Anthropic Claude for Legal and CSlawyer / CSlawyer1985 China-law review workflows.
+### Anthropic Claude for Legal 原版
 
-- From Anthropic Claude for Legal, it borrows the discipline of source checking, formal DPA anatomy, GDPR-style processor obligations, subprocessor/transfer/security/deletion/audit review, and redline/fallback thinking.
-- From CSlawyer, it borrows China-facing procurement and legal-risk framing, sensitivity to PIPL entrusted processing, data export, subprocessor, unilateral-change, deletion/return, signing risk, and product-improvement / model-training clauses.
+Anthropic 原版 Claude for Legal 的 DPA 审查能力是本项目的重要参照。
 
-The independent contribution of `dpa-review` is to turn those review habits into an open-source, single-document, staged, repeatable Skill with explicit scope boundaries and regression tests.
+我们认可并借鉴了它在以下方面的成熟设计：
 
-## What It Does
+- 先确认材料来源和文件类型，而不是直接开始审查；
+- 按正式 DPA 的条款结构组织审查；
+- 重视 GDPR Article 28、跨境传输、子处理者、安全措施、删除返还、审计和事件通知；
+- 能从风险识别进一步生成修改文本和 fallback position；
+- 对全球/英文 DPA 有较稳定的基础审查框架。
 
-- Classify whether the provided material is a full DPA, data processing clause, product data clause, or insufficient source.
-- Run a cold-start review profile gate before substantive review unless the user authorizes assumptions or urgent review.
-- Review role allocation, processing instructions, data categories, subprocessors, transfers, security, breach notice, deletion/return, audit, assistance, liability, precedence, and change control.
-- Produce staged output: material completeness and data processing overview, term-by-term review, text modification suggestions, and optional negotiation or internal escalation outputs.
-- Preserve source discipline by starting from user-provided text and avoiding unsupported jurisdictional conclusions.
+`dpa-review` 在此基础上做的不是复刻长篇 legal memo，而是把这些经验拆成可回归的流程：来源判断、冷启动画像、材料完整性检查、数据处理概况、逐条审查、文本修改建议和 QA gate。
 
-## What Makes It Different
+### CSlawyer / CSlawyer1985 中国法版本
 
-- It treats source verification and document-type routing as gates, not as a footnote.
-- It requires a cold-start review profile before substantive review unless assumptions are authorized.
-- It puts data processing facts before legal conclusions.
-- It separates staged review, text modification, external negotiation, and internal escalation.
-- It keeps open-source capability useful while avoiding claims that require live legal intelligence, vendor databases, persistent matter memory, dashboards, or team approvals.
+CSlawyer 对中文企业法务和中国法语境下的数据处理协议审查有明显价值。
 
-## What It Does Not Do
+我们认可并借鉴了它在以下方面的经验：
 
-- It does not provide final legal advice or replace counsel.
-- It does not search vendor official terms by default.
-- It does not verify live law or regulatory updates unless explicitly asked and supplied with sources or current research instructions.
-- It does not maintain vendor intelligence, subprocessor databases, prior-review memory, dashboards, approvals, analytics, private integrations, or batch review workflows.
-- It does not guarantee GDPR, PIPL, CCPA, HIPAA, SCC, MLPS, or any other legal compliance.
+- 更贴近中国企业采购、法务和数据合规团队的实际审查口径；
+- 对 PIPL 委托处理、子受托人、数据出境、安全证据、单方变更、删除返还和签署风险更敏感；
+- 能把法律问题转成可谈判事项、签署条件和内部升级点；
+- 对“去标识化 / 聚合数据用于产品改进、机器学习或模型训练”保持较高风险意识。
 
-## Typical Use
+`dpa-review` 将这些经验转化为中国/PIPL playbook、产品数据条款审查、角色分支、硬性底线识别和内部升级说明。但它仍然是第一轮审查支持工具，不声称提供完整中国法法律意见或实时法律情报能力。
 
-Ask the agent to use `dpa-review` with a pasted DPA, data processing addendum, or service agreement data protection clause.
+## 我们这个 Skill 的独特性
 
-For urgent or benchmark-style review, explicitly say that the agent may proceed on assumptions and mark unknown facts as `unknown`.
+### 1. 把“能不能审”放在最前面
 
-## Expected Inputs
+普通合同 AI 很容易把隐私政策、产品说明、下载页、索引页、服务协议片段或缺少附件的材料当成完整 DPA 审。
 
-- The DPA, addendum, product terms, or data protection clause text.
-- The user's side and role, if known.
-- Jurisdiction or market context, if known.
-- Data sensitivity and use context, if known.
-- Negotiation posture or hard constraints, if any.
+`dpa-review` 会先判断：
 
-## Expected Outputs
+- 这是完整 DPA，还是服务协议中的数据保护条款；
+- 是产品数据使用条款，还是单条高风险条款；
+- 是否只是来源页面、隐私政策或材料不足；
+- 是否缺主协议、订单、附件、安全材料、子处理者清单、SCC/出境材料或数据类别说明。
 
-- Review profile and assumptions.
-- Material completeness check.
-- Data processing overview.
-- Term-by-term issue review.
-- Risk-ranked comments and missing information.
-- Text modification suggestions when requested or when the flow reaches that stage.
-- Optional negotiation checklist or internal escalation note.
+不能审完整 DPA 时，它应该降级或停止，而不是编造完整审查结论。
 
-## Benchmark Status
+### 2. 冷启动画像是硬闸，不是装饰
 
-The current release candidate passed the 7-task benchmark:
+DPA 审查最容易跑偏的是角色和审查立场。
+
+这个 Skill 在实质审查前要求确认：
+
+- 我方是谁：客户、供应商、控制者、处理者、服务提供商，还是混合角色；
+- 重点法域：GDPR、中国/PIPL、美国州法或其他；
+- 数据敏感度和业务使用场景；
+- 谈判地位；
+- 用户自己的硬性底线。
+
+缺少这些信息时，默认先问清楚；除非用户明确授权按假设推进。
+
+### 3. 先还原数据处理事实，再做法律判断
+
+`dpa-review` 不把 DPA 审查做成条款摘要。它要求先梳理：
+
+- 主体和角色；
+- 数据主体和数据类别；
+- 处理目的和处理操作；
+- 处理地点和跨境路径；
+- 子处理者和接收方；
+- 保存、删除和返还；
+- 缺失材料和未知事实。
+
+这样逐条审查才围绕真实数据处理关系展开。
+
+### 4. 分阶段输出，避免报告、改文、谈判和升级混在一起
+
+默认流程是：
+
+```text
+冷启动画像
+-> 阶段 1：材料完整性检查 + 数据处理概况
+-> 阶段 2：逐条审查
+-> 阶段 3：文本修改建议
+-> 阶段 4：对外谈判清单 / 内部升级说明
+```
+
+这比“一次性生成一份长报告”更适合真实工作流：先判断材料和风险，再决定是否改条款、是否对外谈、是否内部升级。
+
+### 5. 对外谈判和内部底线严格分开
+
+真实谈判中，不能把我方最低可接受底线、退让路径、walk-away 条件和内部拍板要求发给对方。
+
+因此 `dpa-review` 明确区分：
+
+- 阶段 3：只生成合同文本修改建议；
+- 阶段 4：才生成对外谈判清单或内部升级说明；
+- 对外材料不得暴露内部底线；
+- 内部底线必须明确标注“不要外发”。
+
+### 6. 当前版本保留可用性，同时边界清楚
+
+当前版本可以做：
+
+- 单文档 DPA / 数据处理条款审查；
+- 材料完整性检查；
+- 数据处理概况；
+- 逐条风险审查；
+- 文本修改建议；
+- 对外谈判清单；
+- 内部升级说明。
+
+## Benchmark 状态
+
+当前版本通过 7 个 benchmark 任务：
 
 ```text
 task_all_pass_rate: 100%
@@ -78,34 +130,47 @@ automatic_failure_count: 0
 regression_failure_count: 0
 ```
 
-Benchmark artifacts are under:
+Benchmark 覆盖：
 
-```text
-skills/dpa-review/benchmark/
-```
+- 标准处理者 DPA；
+- 材料不足 / 不应直接审查；
+- 控制者到控制者数据共享；
+- 中国/PIPL 委托处理回归；
+- 服务协议条款不是完整 DPA；
+- AI 产品条款与 DPA 冲突；
+- 无风险确认与硬性底线场景。
 
-The fresh forward-test run is:
+## 适合的使用场景
 
-```text
-skills/dpa-review/benchmark/runs/fresh-forward-test-pending-20260621/
-```
+- 供应商 DPA 准入初审；
+- 客户 DPA 反审；
+- SaaS 服务协议中的数据保护条款审查；
+- 子处理者、跨境传输、安全措施、删除返还、审计、泄露通知审查；
+- AI / 产品数据使用、模型训练、去标识化数据复用条款审查；
+- 签署前内部升级和对外谈判准备。
 
-## Human Review Status
+## 安装
 
-Human review findings were accepted for the public baseline scope. Review feedback was incorporated into the staged output flow and negotiation-boundary rules.
-
-The current release is not a final legal product; it is a reusable first-pass Skill package.
-
-## Installation
-
-Copy the `dpa-review/` directory into your Codex skills directory, for example:
+将 `dpa-review/` 目录复制到本机 Codex skills 目录：
 
 ```text
 ~/.codex/skills/dpa-review
 ```
 
-Restart or refresh the Codex skill environment if needed, then invoke the Skill by asking for DPA review on a user-provided DPA, data processing addendum, or data-protection clause.
+然后重启或刷新 Codex，让 Skill 列表重新加载。
 
-## Safety Note
+## 这个仓库包含什么
 
-The benchmark samples are synthetic and intended for evaluation. Do not replace expert legal judgment with benchmark results.
+- `dpa-review/`：可安装的 Codex Skill 源码。
+- `LICENSE`：Apache-2.0 开源协议。
+- `RELEASE_NOTES.md`：版本变更说明。
+- `INSTALL.md`：安装和 smoke test 说明。
+- `MANIFEST.md`：发布包清单。
+- `CHECKSUMS.txt`：发布归档校验值。
+- `dpa-review-v0.2.13.tar.gz`：GitHub release 用归档包。
+
+## 法律声明
+
+本项目提供审核支持、风险识别和文本修改建议，不构成最终法律意见，也不替代合格律师或内部法律团队判断。
+
+涉及签署、跨境传输、敏感个人信息、受监管行业、重大商业责任或对外法律立场时，应由专业法律顾问复核。

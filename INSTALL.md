@@ -1,5 +1,9 @@
 # Install dpa-review
 
+Release version: `v0.2.13`
+
+License: Apache-2.0
+
 ## Codex Skill Install
 
 Copy the released `dpa-review/` directory into your Codex skills directory:

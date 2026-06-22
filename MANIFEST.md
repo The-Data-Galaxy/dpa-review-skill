@@ -3,13 +3,25 @@
 ## Package
 
 - Skill: `dpa-review`
-- Version: `v0.2.12`
+- Version: `v0.2.13`
 - Release type: open-source accepted baseline
 - Release date: 2026-06-22
+- License: Apache-2.0
+
+## Repository Root Files
+
+- `README.md`
+- `LICENSE`
+- `RELEASE_NOTES.md`
+- `INSTALL.md`
+- `MANIFEST.md`
+- `CHECKSUMS.txt`
+- `dpa-review-v0.2.13.tar.gz`
 
 ## Included In Archive
 
 - `dpa-review/SKILL.md`
+- `dpa-review/LICENSE`
 - `dpa-review/INTAKE.md`
 - `dpa-review/EVAL.md`
 - `dpa-review/TESTS.md`
